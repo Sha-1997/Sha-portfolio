@@ -1,0 +1,139 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("admin_users")
+}
+
+
+model Project {
+  id              Int      @id @default(autoincrement())
+  title           String   @db.VarChar(200)
+  slug            String   @unique @db.VarChar(220)
+  shortDescription String  @db.VarChar(255)
+  description     String   @db.Text
+  imageUrl        String?  @db.VarChar(500)
+  liveUrl         String?  @db.VarChar(500)
+  githubUrl       String?  @db.VarChar(500)
+  technologies    String   @db.Text
+  featured        Boolean  @default(false)
+  published       Boolean  @default(true)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("projects")
+}
+
+model Skill {
+  id         Int      @id @default(autoincrement())
+  name       String   @unique @db.VarChar(100)
+  category   String   @db.VarChar(100)
+  level      Int      @default(80)
+  sortOrder  Int      @default(0)
+  featured   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("skills")
+}
+
+model Experience {
+  id              Int      @id @default(autoincrement())
+  jobTitle        String   @db.VarChar(150)
+  company         String   @db.VarChar(150)
+  employmentType  String?  @db.VarChar(100)
+  location        String?  @db.VarChar(150)
+  startDate       DateTime
+  endDate         DateTime?
+  current         Boolean  @default(false)
+  description     String   @db.Text
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("experiences")
+}
+
+
+model Education {
+  id            Int      @id @default(autoincrement())
+  institution   String   @db.VarChar(200)
+  degree        String   @db.VarChar(150)
+  fieldOfStudy  String?  @db.VarChar(150)
+  location      String?  @db.VarChar(150)
+  startDate     DateTime
+  endDate       DateTime?
+  current       Boolean  @default(false)
+  grade         String?  @db.VarChar(100)
+  description   String?  @db.Text
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("education")
+}
+
+
+model Certification {
+  id              Int      @id @default(autoincrement())
+  name            String   @db.VarChar(200)
+  issuingOrg      String   @db.VarChar(150)
+  credentialId    String?  @db.VarChar(150)
+  credentialUrl   String?  @db.VarChar(500)
+  issueDate       DateTime
+  expiryDate      DateTime?
+  noExpiry        Boolean  @default(false)
+  description     String?  @db.Text
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("certifications")
+}
+
+model Profile {
+  id              Int      @id @default(autoincrement())
+  fullName        String   @db.VarChar(150)
+  professionalTitle String  @db.VarChar(200)
+  profileImage    String?  @db.VarChar(500)
+  about           String?  @db.Text
+  email           String?  @db.VarChar(150)
+  phone           String?  @db.VarChar(50)
+  location        String?  @db.VarChar(150)
+  linkedinUrl     String?  @db.VarChar(500)
+  githubUrl       String?  @db.VarChar(500)
+  websiteUrl      String?  @db.VarChar(500)
+  resumeUrl       String?  @db.VarChar(500)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("profiles")
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(150)
+  email     String   @db.VarChar(150)
+  subject   String   @db.VarChar(200)
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("contact_messages")
+}
+

@@ -1,0 +1,148 @@
+
+.about-section {
+  min-height: 100vh;
+  padding: 110px 8% 90px;
+  background: #08080d;
+  color: #ffffff;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-heading {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.about-label {
+  color: #a78bfa;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.about-heading h1 {
+  font-size: 48px;
+  margin: 15px 0;
+}
+
+.about-heading h1 span {
+  color: #a78bfa;
+}
+
+.about-heading p {
+  color: #a1a1aa;
+  font-size: 16px;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+}
+
+.about-text h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.about-text h3 {
+  color: #a78bfa;
+  font-size: 19px;
+  margin-bottom: 25px;
+}
+
+.about-text p {
+  color: #a1a1aa;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.about-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.about-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-details span {
+  color: #a78bfa;
+  font-size: 13px;
+}
+
+.about-details strong {
+  color: #e4e4e7;
+  font-size: 14px;
+}
+
+.about-strengths h2 {
+  font-size: 25px;
+  margin-bottom: 25px;
+}
+
+.strengths-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.strength-card {
+  padding: 25px 20px;
+  background: #11111a;
+  border: 1px solid #262638;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.strength-card:hover {
+  border-color: #8b5cf6;
+  transform: translateY(-5px);
+}
+
+.strength-icon {
+  color: #a78bfa;
+  margin-bottom: 15px;
+}
+
+.strength-card h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.strength-card p {
+  color: #a1a1aa;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-section {
+    padding: 90px 6% 60px;
+  }
+
+  .about-heading h1 {
+    font-size: 36px;
+  }
+
+  .strengths-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-details {
+    grid-template-columns: 1fr;
+  }
+}
