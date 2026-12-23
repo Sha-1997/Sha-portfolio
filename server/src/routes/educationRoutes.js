@@ -2,6 +2,7 @@
 import express from "express";
 
 import {
+  getPublicEducation,
   getEducation,
   getEducationById,
   createEducation,
@@ -13,6 +14,9 @@ import { protectAdmin } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
+// PUBLIC ROUTE - no admin login required
+router.get("/public", getPublicEducation);
+
 // All education routes require admin authentication
 router.use(protectAdmin);
 
@@ -23,3 +27,4 @@ router.put("/:id", updateEducation);
 router.delete("/:id", deleteEducation);
 
 export default router;
+
