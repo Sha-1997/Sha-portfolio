@@ -58,6 +58,10 @@ function Education() {
             My academic qualifications and educational journey.
           </p>
         </div>
+        {loading && <p className="education-message">Loading education...</p>}
+        {!loading && error && (
+                  <p className="education-message">{error}</p>
+                )}
 
         <div className="education-list">
           {education.map((item, index) => (
