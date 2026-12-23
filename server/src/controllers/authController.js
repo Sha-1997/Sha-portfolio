@@ -22,6 +22,15 @@ export const registerAdmin = async (req, res) => {
       });
     }
 
+    const adminCount = await prisma.adminUser.count();
+
+    if (adminCount > 0) {
+      return res.status(403).json({
+        success: false,
+        message: "Admin registration is closed",
+      });
+    }
+
     const existingAdmin = await prisma.adminUser.findUnique({
       where: { email: email.toLowerCase().trim() },
     });
@@ -107,7 +116,7 @@ export const loginAdmin = async (req, res) => {
     res.cookie("admin_token", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       maxAge: 24 * 60 * 60 * 1000,
       path: "/",
     });
@@ -136,7 +145,7 @@ export const logoutAdmin = (req, res) => {
   res.clearCookie("admin_token", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     path: "/",
   });
 
