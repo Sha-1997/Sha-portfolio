@@ -58,6 +58,7 @@ function Education() {
             My academic qualifications and educational journey.
           </p>
         </div>
+        sasdasda
         {loading && <p className="education-message">Loading education...</p>}
         {!loading && error && (
                   <p className="education-message">{error}</p>
