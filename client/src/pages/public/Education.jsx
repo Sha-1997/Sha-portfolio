@@ -58,45 +58,44 @@ function Education() {
             My academic qualifications and educational journey.
           </p>
         </div>
-        sasdasda
         {loading && <p className="education-message">Loading education...</p>}
         {!loading && error && (
                   <p className="education-message">{error}</p>
                 )}
 
         <div className="education-list">
-          {education.map((item, index) => (
-            <article className="education-card" key={index}>
+          {education.map((education) => (
+            <article className="education-card" key={education.id}>
               <div className="education-icon">
                 <GraduationCap size={30} />
               </div>
 
               <div className="education-content">
                 <span className="education-number">
-                  EDUCATION 0{index + 1}
+                  EDUCATION 0{education.id + 1}
                 </span>
 
-                <h2>{item.degree}</h2>
-                <h3>{item.institution}</h3>
+                <h2>{education.degree}</h2>
+                <h3>{education.institution}</h3>
 
                 <div className="education-meta">
                   <span>
                     <CalendarDays size={15} />
-                    {item.period}
+                    {education.period}
                   </span>
 
                   <span>
                     <MapPin size={15} />
-                    {item.location}
+                    {education.location}
                   </span>
                 </div>
 
-                <p>{item.description}</p>
+                <p>{education.description}</p>
 
-                {item.grade && (
+                {education.grade && (
                   <div className="education-grade">
                     <Award size={16} />
-                    {item.grade}
+                    {education.grade}
                   </div>
                 )}
               </div>
