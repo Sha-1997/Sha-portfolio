@@ -2,6 +2,7 @@ import { createHash } from "crypto";
 import { prisma } from "../config/prisma.js";
 import { resumePdfBase64 } from "./resumePdf.js";
 import { profileImageBase64 } from "./profileImage.js";
+import { cleanupIgnoredVisitorLogs } from "../utils/ignoredVisitors.js";
 
 const resumeDataUrl = `data:application/pdf;base64,${resumePdfBase64}`;
 const profileImageDataUrl = `data:image/jpeg;base64,${profileImageBase64}`;
@@ -415,4 +416,8 @@ export async function seedPortfolioIfEmpty() {
     placeholderChecks.education
   );
   await seedTable("projects", prisma.project, projectsData, placeholderChecks.project);
+
+  // The owner's own visits are never tracked; remove any rows saved
+  // before the exclusion existed. Safe to run on every startup.
+  await cleanupIgnoredVisitorLogs(prisma);
 }

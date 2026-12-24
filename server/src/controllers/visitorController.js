@@ -1,5 +1,6 @@
 import { prisma } from "../config/prisma.js";
 import { sendVisitorNotification } from "../utils/mailer.js";
+import { isIgnoredVisitorIp } from "../utils/ignoredVisitors.js";
 
 // Best-effort visitor tracking: who visited, from where, and when.
 // Only approximate IP-based location is stored, never identity.
@@ -81,6 +82,11 @@ export const createVisit = async (req, res) => {
 
     // Never track admin pages
     if (path.startsWith("/admin")) {
+      return res.status(200).json({ success: true, skipped: true });
+    }
+
+    // Never save or email the site owner's own visits
+    if (isIgnoredVisitorIp(ipAddress)) {
       return res.status(200).json({ success: true, skipped: true });
     }
 
