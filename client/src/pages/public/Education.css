@@ -127,12 +127,6 @@
   font-size: 13px;
 }
 
-.education-message {
-  text-align: center;
-  color: #a1a1aa;
-  padding: 50px 0;
-}
-
 @media (max-width: 600px) {
   .education-section {
     padding: 90px 6% 60px;

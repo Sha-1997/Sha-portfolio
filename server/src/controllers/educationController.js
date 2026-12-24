@@ -58,29 +58,6 @@ const validateEducation = (data) => {
 };
 
 
-// GET published education (public portfolio)
-export const getPublicEducation = async (req, res) => {
-  try {
-    const education = await prisma.education.findMany({
-      orderBy: [
-        { sortOrder: "asc" },
-        { startDate: "desc" },
-      ],
-    });
-
-    res.status(200).json({
-      success: true,
-      data: education,
-    });
-  } catch (error) {
-    console.error("Get education error:", error);
-
-    res.status(500).json({
-      success: false,
-      message: "Failed to retrieve education records.",
-    });
-  }
-};
 
 
 // GET all education records
