@@ -14,6 +14,14 @@ const profileImageDataUrl = `data:image/jpeg;base64,${profileImageBase64}`;
 const previousProfileImageSha256 =
   "279ff3cc8d317a44a6419c34bd5b77d968b530478174625de4d8856e628a1c45";
 
+// SHA-256 of the previous seeded resume PDF data URL (499,410-byte PDF,
+// seeded 2026-12-24). The updated resume in resumePdf.js replaces the
+// stored resume only when it is empty or still exactly that previous
+// seeded PDF — a resume uploaded later in the admin panel is never
+// overwritten on restart/redeploy.
+const previousResumeSha256 =
+  "7b7761e490079a6a4e57a4960af10d793920d8e0104701852aa6e1a9ba95be51";
+
 // One-time portfolio seed from Muhiyadheen Sha's Full Stack Developer resume.
 //
 // Safety rules:
@@ -354,15 +362,23 @@ export async function seedPortfolioIfEmpty() {
     } else {
       console.log("Portfolio seed: profile already exists, skipping.");
 
-      // Fill in the resume PDF only when none is set yet. A resume uploaded
-      // later in the admin panel is never overwritten.
+      // Save the resume PDF when none is set yet, or when the stored one
+      // is still exactly the previous seeded PDF (hash match), so the
+      // updated resume replaces it once. A resume uploaded later in the
+      // admin panel is never overwritten.
       const profile = await prisma.profile.findFirst();
-      if (profile && !profile.resumeUrl) {
-        await prisma.profile.update({
-          where: { id: profile.id },
-          data: { resumeUrl: resumeDataUrl },
-        });
-        console.log("Portfolio seed: saved resume PDF into profile.");
+      if (profile) {
+        const currentResume = profile.resumeUrl || "";
+        const currentResumeHash = currentResume
+          ? createHash("sha256").update(currentResume).digest("hex")
+          : null;
+        if (!currentResume || currentResumeHash === previousResumeSha256) {
+          await prisma.profile.update({
+            where: { id: profile.id },
+            data: { resumeUrl: resumeDataUrl },
+          });
+          console.log("Portfolio seed: saved resume PDF into profile.");
+        }
       }
 
       // Replace the previous profile photo with the themed one only when the
