@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
   GraduationCap,
@@ -45,10 +44,9 @@ const formatPeriod = (item) => {
 };
 
 function Education() {
-
   const [education, setEducation] = useState(fallbackEducation);
 
-   useEffect(() => {
+  useEffect(() => {
     api
       .get("/education/public")
       .then((response) => {
@@ -100,15 +98,19 @@ function Education() {
                 <h3>{item.institution}</h3>
 
                 <div className="education-meta">
-                  <span>
-                    <CalendarDays size={15} />
-                    {item.period}
-                  </span>
+                  {item.period && (
+                    <span>
+                      <CalendarDays size={15} />
+                      {item.period}
+                    </span>
+                  )}
 
-                  <span>
-                    <MapPin size={15} />
-                    {item.location}
-                  </span>
+                  {item.location && (
+                    <span>
+                      <MapPin size={15} />
+                      {item.location}
+                    </span>
+                  )}
                 </div>
 
                 <p>{item.description}</p>
