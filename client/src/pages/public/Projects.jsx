@@ -49,12 +49,12 @@ function Projects() {
                     {project.imageUrl ? (
                       <img src={project.imageUrl} alt={project.title} className="h-44 w-full object-cover" />
                     ) : (
-                      <div className="flex h-44 w-full items-center justify-center bg-gradient-to-br from-teal-500/15 via-[#0c1628] to-cyan-500/10 text-teal-300/70">
+                      <div className="flex h-44 w-full items-center justify-center bg-[radial-gradient(420px_200px_at_20%_0%,rgba(45,212,191,0.35),transparent_60%),radial-gradient(380px_220px_at_90%_110%,rgba(34,211,238,0.28),transparent_60%),linear-gradient(135deg,#0d2138,#071224)] text-teal-200/90">
                         <Code2 size={52} />
                       </div>
                     )}
                     {project.featured && (
-                      <span className="absolute left-4 top-4 rounded-full bg-gradient-to-r from-teal-400 to-cyan-400 px-3 py-1 text-xs font-bold text-[#04211d]">
+                      <span className="btn-glow absolute left-4 top-4 rounded-full bg-gradient-to-r from-teal-400 via-teal-300 to-cyan-400 px-3 py-1 text-xs font-bold text-[#04211d]">
                         Featured
                       </span>
                     )}

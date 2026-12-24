@@ -5,7 +5,7 @@ import api from "../../lib/api";
 import { card, container, PageHeader, Reveal } from "../../components/public/ui";
 
 const inputClass =
-  "w-full rounded-xl border border-solid border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-teal-400/60 focus:outline-none focus:ring-2 focus:ring-teal-400/30";
+  "w-full rounded-xl border border-solid border-teal-300/[0.16] bg-white/[0.05] px-4 py-3 text-sm text-white backdrop-blur transition-all placeholder:text-slate-500 focus:border-teal-300/70 focus:outline-none focus:ring-2 focus:ring-teal-400/40 focus:shadow-[0_0_24px_-8px_rgba(20,184,166,0.9)]";
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -95,7 +95,7 @@ function Contact() {
             {infoItems.map((item) => {
               const content = (
                 <>
-                  <span className="rounded-xl bg-teal-400/15 p-3 text-teal-300">{item.icon}</span>
+                  <span className="rounded-xl bg-gradient-to-br from-teal-400/35 to-cyan-400/20 p-3 text-teal-100 shadow-[0_0_22px_-6px_rgba(20,184,166,0.95)]">{item.icon}</span>
                   <span>
                     <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
                       {item.label}
@@ -120,13 +120,13 @@ function Contact() {
             <div className="mt-7 flex items-center gap-3">
               {profile?.githubUrl && (
                 <a href={profile.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub"
-                  className="rounded-full border border-solid border-white/10 bg-white/[0.04] p-2.5 text-slate-300 transition-colors hover:border-teal-400/50 hover:text-teal-300">
+                  className="rounded-full border border-solid border-teal-300/[0.2] bg-white/[0.05] p-2.5 text-slate-300 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-teal-300/60 hover:text-teal-200 hover:shadow-[0_0_20px_-4px_rgba(20,184,166,0.9)]">
                   <Code2 size={18} />
                 </a>
               )}
               {profile?.linkedinUrl && (
                 <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn"
-                  className="rounded-full border border-solid border-white/10 bg-white/[0.04] p-2.5 text-slate-300 transition-colors hover:border-teal-400/50 hover:text-teal-300">
+                  className="rounded-full border border-solid border-teal-300/[0.2] bg-white/[0.05] p-2.5 text-slate-300 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-teal-300/60 hover:text-teal-200 hover:shadow-[0_0_20px_-4px_rgba(20,184,166,0.9)]">
                   <LinkIcon size={18} />
                 </a>
               )}
@@ -189,7 +189,7 @@ function Contact() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-teal-400 to-cyan-400 px-7 py-3.5 text-sm font-semibold text-[#04211d] transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              className="btn-glow mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-teal-400 via-teal-300 to-cyan-400 px-7 py-3.5 text-sm font-semibold text-[#04211d] transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               {loading ? "Sending..." : "Send Message"}
               <Send size={16} />

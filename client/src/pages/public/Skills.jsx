@@ -57,7 +57,7 @@ function Skills() {
             <Reveal key={category.title} delay={index * 80}>
               <div className={`${card} h-full p-7`}>
                 <div className="flex items-center gap-4">
-                  <span className="rounded-xl bg-teal-400/15 p-3 text-teal-300">{category.icon}</span>
+                  <span className="rounded-xl bg-gradient-to-br from-teal-400/35 to-cyan-400/20 p-3 text-teal-100 shadow-[0_0_22px_-6px_rgba(20,184,166,0.95)]">{category.icon}</span>
                   <h2 className="font-display text-xl font-bold text-white">{category.title}</h2>
                 </div>
                 <div className="mt-7 space-y-5">
@@ -67,9 +67,9 @@ function Skills() {
                         <span className="font-medium text-slate-200">{skill.name}</span>
                         <span className="text-teal-300">{skill.level}%</span>
                       </div>
-                      <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.07]">
+                      <div className="mt-2 h-2 overflow-hidden rounded-full border border-solid border-teal-300/[0.12] bg-white/[0.07]">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-teal-400 to-cyan-400"
+                          className="h-full rounded-full bg-gradient-to-r from-teal-400 via-teal-300 to-cyan-300 shadow-[0_0_14px_rgba(45,212,191,0.85)]"
                           style={{ width: `${Math.min(100, Math.max(0, skill.level))}%` }}
                         />
                       </div>

@@ -72,8 +72,10 @@ function About() {
 
       <div className="mt-14 grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr]">
         <Reveal className="relative mx-auto w-full max-w-sm lg:sticky lg:top-28">
-          <div aria-hidden="true" className="absolute inset-6 rounded-[2rem] bg-teal-500/10 blur-2xl" />
-          <div className="relative overflow-hidden rounded-[2rem] border border-solid border-white/10 bg-white/[0.04]">
+          <div aria-hidden="true" className="glow-orb inset-4 bg-teal-500/[0.26]" />
+          <div aria-hidden="true" className="orbit-ring absolute -inset-4 rounded-[3rem] border border-dashed border-teal-300/[0.2]" />
+          <div className="photo-frame relative">
+            <div>
             {profile.profileImage ? (
               <img src={profile.profileImage} alt={profile.fullName} className="aspect-[4/5] w-full object-cover" />
             ) : (
@@ -81,6 +83,7 @@ function About() {
                 <Code2 size={48} />
               </div>
             )}
+            </div>
           </div>
         </Reveal>
 
@@ -126,7 +129,7 @@ function About() {
               key={item.title}
               className={`${card} p-6 transition-transform duration-300 hover:-translate-y-1`}
             >
-              <div className="inline-flex rounded-xl bg-teal-400/15 p-3 text-teal-300">
+              <div className="inline-flex rounded-xl bg-gradient-to-br from-teal-400/35 to-cyan-400/20 p-3 text-teal-100 shadow-[0_0_22px_-6px_rgba(20,184,166,0.95)]">
                 {item.icon}
               </div>
               <h3 className="mt-4 font-display text-lg font-semibold text-white">{item.title}</h3>

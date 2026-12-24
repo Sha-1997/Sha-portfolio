@@ -24,11 +24,138 @@
 }
 
 .public-site {
-  background-color: #070d1a;
+  position: relative;
+  background-color: #050b16;
+  background-image:
+    radial-gradient(900px 520px at 85% -5%, rgba(20, 184, 166, 0.22), transparent 60%),
+    radial-gradient(760px 480px at -10% 22%, rgba(34, 211, 238, 0.14), transparent 60%),
+    radial-gradient(820px 560px at 55% 115%, rgba(13, 148, 136, 0.16), transparent 62%),
+    linear-gradient(180deg, #071224 0%, #050b16 42%, #040912 100%);
+  background-attachment: fixed;
   color: #e2e8f0;
   font-family: var(--font-sans);
   min-height: 100svh;
   overflow-x: clip;
+}
+
+/* Circuit / grid pattern overlay (pure CSS, no images) */
+.public-site::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(94, 234, 212, 0.16) 1px, transparent 1.6px);
+  background-size: 56px 56px, 56px 56px, 28px 28px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 78%);
+}
+
+.public-site > header,
+.public-site > main,
+.public-site > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Animated glow orbs */
+@keyframes orb-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(36px, -28px) scale(1.12);
+    opacity: 1;
+  }
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(70px);
+  animation: orb-drift 11s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(52, 211, 153, 0);
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.gradient-text-animated {
+  background-image: linear-gradient(92deg, #5eead4, #22d3ee, #2dd4bf, #67e8f9);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 6s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-ring {
+  animation: spin-slow 42s linear infinite;
+}
+
+/* Gradient-ring photo frame with outer glow */
+.photo-frame {
+  position: relative;
+  border-radius: 2rem;
+  padding: 2px;
+  background: linear-gradient(160deg, rgba(94, 234, 212, 0.85), rgba(34, 211, 238, 0.25) 38%, rgba(20, 184, 166, 0.08) 62%, rgba(94, 234, 212, 0.6));
+  box-shadow:
+    0 0 0 1px rgba(45, 212, 191, 0.18),
+    0 24px 70px -18px rgba(20, 184, 166, 0.45),
+    0 0 90px -18px rgba(34, 211, 238, 0.5);
+}
+
+.photo-frame > div {
+  border-radius: calc(2rem - 2px);
+  overflow: hidden;
+  background: linear-gradient(165deg, #0d1d33, #071224 70%);
+}
+
+/* Primary gradient button glow */
+.btn-glow {
+  box-shadow:
+    0 14px 38px -10px rgba(20, 184, 166, 0.85),
+    0 0 26px -6px rgba(34, 211, 238, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-glow:hover {
+  box-shadow:
+    0 18px 44px -10px rgba(20, 184, 166, 0.95),
+    0 0 36px -4px rgba(34, 211, 238, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .public-site *,
@@ -97,13 +224,27 @@
   animation: float-soft 5s ease-in-out infinite;
 }
 
+.float-soft-delay {
+  animation: float-soft 6s ease-in-out 1.2s infinite;
+}
+
+.float-soft-slow {
+  animation: float-soft 7.5s ease-in-out 0.6s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  .float-soft {
+  .float-soft,
+  .float-soft-delay,
+  .float-soft-slow,
+  .glow-orb,
+  .pulse-dot,
+  .gradient-text-animated,
+  .orbit-ring {
     animation: none;
   }
 }

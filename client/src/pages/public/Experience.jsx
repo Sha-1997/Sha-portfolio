@@ -59,13 +59,13 @@ function Experience() {
         <div className="relative mx-auto mt-14 max-w-3xl">
           <div
             aria-hidden="true"
-            className="absolute bottom-2 left-[19px] top-2 w-px bg-gradient-to-b from-teal-400/60 via-white/10 to-transparent sm:left-[23px]"
+            className="absolute bottom-2 left-[19px] top-2 w-[2px] rounded-full bg-gradient-to-b from-teal-300 via-cyan-400/50 to-transparent shadow-[0_0_16px_rgba(45,212,191,0.75)] sm:left-[23px]"
           />
           <div className="space-y-6">
             {experiences.map((item, index) => (
               <Reveal key={`${item.company}-${index}`} delay={index * 70}>
                 <article className="relative pl-14 sm:pl-16">
-                  <span className="absolute left-0 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-solid border-teal-400/40 bg-[#0c1628] text-teal-300 sm:h-12 sm:w-12">
+                  <span className="absolute left-0 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-solid border-teal-300/60 bg-[#081426] text-teal-200 shadow-[0_0_24px_-4px_rgba(20,184,166,0.95)] backdrop-blur sm:h-12 sm:w-12">
                     <BriefcaseBusiness size={19} />
                   </span>
                   <div className={`${card} p-6 transition-transform duration-300 hover:-translate-y-0.5 sm:p-7`}>

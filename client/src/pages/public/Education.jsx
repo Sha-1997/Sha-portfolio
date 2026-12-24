@@ -60,7 +60,7 @@ function Education() {
             <Reveal key={`${item.institution}-${index}`} delay={index * 80}>
               <article className={`${card} h-full p-7 transition-transform duration-300 hover:-translate-y-1`}>
                 <div className="flex items-start justify-between gap-4">
-                  <span className="rounded-xl bg-teal-400/15 p-3 text-teal-300">
+                  <span className="rounded-xl bg-gradient-to-br from-teal-400/35 to-cyan-400/20 p-3 text-teal-100 shadow-[0_0_22px_-6px_rgba(20,184,166,0.95)]">
                     <GraduationCap size={26} />
                   </span>
                   <span className="font-display text-sm font-bold text-slate-600">
