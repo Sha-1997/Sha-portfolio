@@ -9,7 +9,7 @@ import {
 import api from "../../lib/api";
 import "./Education.css";
 
-// Shown until the API responds, and if the database is still empty.
+// Shown only if the API fails or the database is still empty.
 const fallbackEducation = [
   {
     degree: "Master of Computer Applications (MCA)",
@@ -44,7 +44,8 @@ const formatPeriod = (item) => {
 };
 
 function Education() {
-  const [education, setEducation] = useState(fallbackEducation);
+  const [education, setEducation] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     api
@@ -64,10 +65,15 @@ function Education() {
               description: item.description || "",
             }))
           );
+        } else {
+          setEducation(fallbackEducation);
         }
       })
       .catch(() => {
-        // Keep the fallback data if the API is unreachable.
+        setEducation(fallbackEducation);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   }, []);
 
@@ -83,7 +89,8 @@ function Education() {
         </div>
 
         <div className="education-list">
-          {education.map((item, index) => (
+          {loading && <p>Loading education...</p>}
+          {!loading && education.map((item, index) => (
             <article className="education-card" key={index}>
               <div className="education-icon">
                 <GraduationCap size={30} />
