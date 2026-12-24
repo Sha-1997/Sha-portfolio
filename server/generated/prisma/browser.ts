@@ -57,3 +57,8 @@ export type Profile = Prisma.ProfileModel
  * 
  */
 export type ContactMessage = Prisma.ContactMessageModel
+/**
+ * Model VisitorLog
+ * 
+ */
+export type VisitorLog = Prisma.VisitorLogModel

@@ -58,7 +58,8 @@ export const ModelName = {
   Education: 'Education',
   Certification: 'Certification',
   Profile: 'Profile',
-  ContactMessage: 'ContactMessage'
+  ContactMessage: 'ContactMessage',
+  VisitorLog: 'VisitorLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -211,6 +212,22 @@ export const ContactMessageScalarFieldEnum = {
 export type ContactMessageScalarFieldEnum = (typeof ContactMessageScalarFieldEnum)[keyof typeof ContactMessageScalarFieldEnum]
 
 
+export const VisitorLogScalarFieldEnum = {
+  id: 'id',
+  ipAddress: 'ipAddress',
+  path: 'path',
+  referrer: 'referrer',
+  userAgent: 'userAgent',
+  device: 'device',
+  browser: 'browser',
+  country: 'country',
+  city: 'city',
+  createdAt: 'createdAt'
+} as const
+
+export type VisitorLogScalarFieldEnum = (typeof VisitorLogScalarFieldEnum)[keyof typeof VisitorLogScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -317,4 +334,18 @@ export const ContactMessageOrderByRelevanceFieldEnum = {
 } as const
 
 export type ContactMessageOrderByRelevanceFieldEnum = (typeof ContactMessageOrderByRelevanceFieldEnum)[keyof typeof ContactMessageOrderByRelevanceFieldEnum]
+
+
+export const VisitorLogOrderByRelevanceFieldEnum = {
+  ipAddress: 'ipAddress',
+  path: 'path',
+  referrer: 'referrer',
+  userAgent: 'userAgent',
+  device: 'device',
+  browser: 'browser',
+  country: 'country',
+  city: 'city'
+} as const
+
+export type VisitorLogOrderByRelevanceFieldEnum = (typeof VisitorLogOrderByRelevanceFieldEnum)[keyof typeof VisitorLogOrderByRelevanceFieldEnum]
 

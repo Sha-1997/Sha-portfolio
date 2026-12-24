@@ -404,7 +404,8 @@ export const ModelName = {
   Education: 'Education',
   Certification: 'Certification',
   Profile: 'Profile',
-  ContactMessage: 'ContactMessage'
+  ContactMessage: 'ContactMessage',
+  VisitorLog: 'VisitorLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -420,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "adminUser" | "project" | "skill" | "experience" | "education" | "certification" | "profile" | "contactMessage"
+    modelProps: "adminUser" | "project" | "skill" | "experience" | "education" | "certification" | "profile" | "contactMessage" | "visitorLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -952,6 +953,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    VisitorLog: {
+      payload: Prisma.$VisitorLogPayload<ExtArgs>
+      fields: Prisma.VisitorLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VisitorLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VisitorLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VisitorLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VisitorLogPayload>
+        }
+        findFirst: {
+          args: Prisma.VisitorLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VisitorLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VisitorLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VisitorLogPayload>
+        }
+        findMany: {
+          args: Prisma.VisitorLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VisitorLogPayload>[]
+        }
+        create: {
+          args: Prisma.VisitorLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VisitorLogPayload>
+        }
+        createMany: {
+          args: Prisma.VisitorLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.VisitorLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VisitorLogPayload>
+        }
+        update: {
+          args: Prisma.VisitorLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VisitorLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.VisitorLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VisitorLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.VisitorLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VisitorLogPayload>
+        }
+        aggregate: {
+          args: Prisma.VisitorLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVisitorLog>
+        }
+        groupBy: {
+          args: Prisma.VisitorLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VisitorLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VisitorLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VisitorLogCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1125,6 +1192,22 @@ export const ContactMessageScalarFieldEnum = {
 export type ContactMessageScalarFieldEnum = (typeof ContactMessageScalarFieldEnum)[keyof typeof ContactMessageScalarFieldEnum]
 
 
+export const VisitorLogScalarFieldEnum = {
+  id: 'id',
+  ipAddress: 'ipAddress',
+  path: 'path',
+  referrer: 'referrer',
+  userAgent: 'userAgent',
+  device: 'device',
+  browser: 'browser',
+  country: 'country',
+  city: 'city',
+  createdAt: 'createdAt'
+} as const
+
+export type VisitorLogScalarFieldEnum = (typeof VisitorLogScalarFieldEnum)[keyof typeof VisitorLogScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1231,6 +1314,20 @@ export const ContactMessageOrderByRelevanceFieldEnum = {
 } as const
 
 export type ContactMessageOrderByRelevanceFieldEnum = (typeof ContactMessageOrderByRelevanceFieldEnum)[keyof typeof ContactMessageOrderByRelevanceFieldEnum]
+
+
+export const VisitorLogOrderByRelevanceFieldEnum = {
+  ipAddress: 'ipAddress',
+  path: 'path',
+  referrer: 'referrer',
+  userAgent: 'userAgent',
+  device: 'device',
+  browser: 'browser',
+  country: 'country',
+  city: 'city'
+} as const
+
+export type VisitorLogOrderByRelevanceFieldEnum = (typeof VisitorLogOrderByRelevanceFieldEnum)[keyof typeof VisitorLogOrderByRelevanceFieldEnum]
 
 
 
@@ -1432,6 +1529,7 @@ export type GlobalOmitConfig = {
   certification?: Prisma.CertificationOmit
   profile?: Prisma.ProfileOmit
   contactMessage?: Prisma.ContactMessageOmit
+  visitorLog?: Prisma.VisitorLogOmit
 }
 
 /* Types for Logging */
