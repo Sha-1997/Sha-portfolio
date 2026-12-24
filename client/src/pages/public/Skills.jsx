@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   Code2,
   Server,
@@ -5,10 +6,23 @@ import {
   Wrench,
 } from "lucide-react";
 
+import api from "../../lib/api";
 import "./Skills.css";
 
+const categoryIcon = (title) => {
+  const t = title.toLowerCase();
+  if (t.includes("back") || t.includes("server")) return <Server size={25} />;
+  if (t.includes("data")) return <Database size={25} />;
+  if (t.includes("tool") || t.includes("platform")) return <Wrench size={25} />;
+  return <Code2 size={25} />;
+};
+
 function Skills() {
-  const categories = [
+  const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // Shown only if the API fails or no skills are added in the admin panel yet.
+  const fallbackCategories = [
     {
       title: "Frontend Development",
       icon: <Code2 size={25} />,
@@ -53,6 +67,32 @@ function Skills() {
     },
   ];
 
+  useEffect(() => {
+    api
+      .get("/skills/public")
+      .then((response) => {
+        const records = response.data?.skills;
+        if (Array.isArray(records) && records.length > 0) {
+          const grouped = [];
+          for (const skill of records) {
+            const title = skill.category || "Skills";
+            let group = grouped.find((g) => g.title === title);
+            if (!group) {
+              group = { title, icon: categoryIcon(title), skills: [] };
+              grouped.push(group);
+            }
+            group.skills.push({ name: skill.name, level: skill.level ?? 80 });
+          }
+          setCategories(grouped);
+        } else {
+          setCategories(fallbackCategories);
+        }
+      })
+      .catch(() => setCategories(fallbackCategories))
+      .finally(() => setLoading(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <section className="skills-section">
       <div className="skills-container">
@@ -64,8 +104,9 @@ function Skills() {
           </p>
         </div>
 
+        {loading && <p>Loading skills...</p>}
         <div className="skills-grid">
-          {categories.map((category, index) => (
+          {!loading && categories.map((category, index) => (
             <div className="skills-card" key={index}>
               <div className="skills-card-heading">
                 <div className="skills-icon">

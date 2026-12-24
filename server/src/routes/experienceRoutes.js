@@ -12,6 +12,9 @@ import { protectAdmin } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
+// PUBLIC ROUTE - no admin login required (same pattern as projects)
+router.get("/public", getExperiences);
+
 router.use(protectAdmin);
 
 router.get("/", getExperiences);

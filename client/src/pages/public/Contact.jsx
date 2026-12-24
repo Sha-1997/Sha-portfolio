@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Mail, MapPin, Send } from "lucide-react";
 import api from "../../lib/api";
 import "./Contact.css";
@@ -13,6 +13,16 @@ function Contact() {
   });
 
   const [loading, setLoading] = useState(false);
+  const [profile, setProfile] = useState(null);
+  const [profileLoading, setProfileLoading] = useState(true);
+
+  useEffect(() => {
+    api
+      .get("/profile")
+      .then((response) => setProfile(response.data?.data || null))
+      .catch(() => setProfile(null))
+      .finally(() => setProfileLoading(false));
+  }, []);
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
 
@@ -77,7 +87,7 @@ function Contact() {
               <Mail size={22} />
               <div>
                 <h3>Email</h3>
-                <p>Contact me through the form</p>
+                <p>{profileLoading ? "Loading..." : profile?.email || "Contact me through the form"}</p>
               </div>
             </div>
 
@@ -85,7 +95,7 @@ function Contact() {
               <MapPin size={22} />
               <div>
                 <h3>Location</h3>
-                <p>Dubai, United Arab Emirates</p>
+                <p>{profileLoading ? "Loading..." : profile?.location || "Dubai, United Arab Emirates"}</p>
               </div>
             </div>
           </div>

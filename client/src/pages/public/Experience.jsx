@@ -1,14 +1,32 @@
 
+import { useEffect, useState } from "react";
 import {
   BriefcaseBusiness,
   MapPin,
   CalendarDays,
 } from "lucide-react";
 
+import api from "../../lib/api";
 import "./Experience.css";
 
+const formatPeriod = (item) => {
+  const fmt = (d) =>
+    d
+      ? new Date(d).toLocaleDateString("en-US", {
+          month: "long",
+          year: "numeric",
+        })
+      : "";
+  const end = item.current ? "Present" : fmt(item.endDate);
+  return [fmt(item.startDate), end].filter(Boolean).join(" \u2013 ");
+};
+
 function Experience() {
-  const experiences = [
+  const [experiences, setExperiences] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // Shown only if the API fails or no experience is added in the admin panel yet.
+  const fallbackExperiences = [
     {
       role: "Full Stack Developer",
       company: "JovianeX Technologies",
@@ -78,6 +96,34 @@ function Experience() {
     },
   ];
 
+  useEffect(() => {
+    api
+      .get("/experience/public")
+      .then((response) => {
+        const records = response.data?.experiences;
+        if (Array.isArray(records) && records.length > 0) {
+          setExperiences(
+            records.map((item) => ({
+              role: item.jobTitle,
+              company: item.company,
+              location: item.location || "",
+              period: formatPeriod(item),
+              type: item.employmentType || "Professional Experience",
+              current: Boolean(item.current),
+              description: item.description || "",
+              responsibilities: [],
+              technologies: [],
+            }))
+          );
+        } else {
+          setExperiences(fallbackExperiences);
+        }
+      })
+      .catch(() => setExperiences(fallbackExperiences))
+      .finally(() => setLoading(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <section className="experience-section">
       <div className="experience-container">
@@ -89,8 +135,9 @@ function Experience() {
           </p>
         </div>
 
+        {loading && <p>Loading experience...</p>}
         <div className="experience-timeline">
-          {experiences.map((item, index) => (
+          {!loading && experiences.map((item, index) => (
             <article className="experience-card" key={index}>
               <div className="timeline-marker">
                 <BriefcaseBusiness size={19} />
@@ -125,17 +172,21 @@ function Experience() {
                   {item.description}
                 </p>
 
+                {item.responsibilities?.length > 0 && (
                 <ul className="experience-responsibilities">
                   {item.responsibilities.map((responsibility, i) => (
                     <li key={i}>{responsibility}</li>
                   ))}
                 </ul>
+                )}
 
+                {item.technologies?.length > 0 && (
                 <div className="experience-technologies">
                   {item.technologies.map((technology) => (
                     <span key={technology}>{technology}</span>
                   ))}
                 </div>
+                )}
               </div>
             </article>
           ))}

@@ -13,6 +13,7 @@ import "./About.css";
 
 function About() {
   const [profile, setProfile] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -21,11 +22,23 @@ function About() {
         setProfile(response.data?.data || null);
       } catch (error) {
         console.error("Unable to load profile:", error);
+      } finally {
+        setLoading(false);
       }
     };
 
     fetchProfile();
   }, []);
+
+  if (loading) {
+    return (
+      <section className="about-section">
+        <div className="about-container">
+          <p>Loading...</p>
+        </div>
+      </section>
+    );
+  }
 
   const strengths = [
     {

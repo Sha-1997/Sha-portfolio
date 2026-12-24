@@ -17,6 +17,7 @@ import "./Home.css";
 
 function Home() {
   const [profile, setProfile] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -25,12 +26,25 @@ function Home() {
         setProfile(response.data?.data || null);
       } catch (error) {
         console.error("Unable to load profile:", error);
+      } finally {
+        setLoading(false);
       }
     };
 
     fetchProfile();
   }, []);
 
+  if (loading) {
+    return (
+      <section className="home-section">
+        <div className="home-container">
+          <p className="home-description">Loading...</p>
+        </div>
+      </section>
+    );
+  }
+
+  // Fallback text below is shown only if the API fails or no profile exists.
   const fullName = profile?.fullName || "Muhiyadheen Sha";
   const nameParts = fullName.trim().split(/\s+/);
 
