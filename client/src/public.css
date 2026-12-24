@@ -1,0 +1,109 @@
+/* Tailwind CSS v4 — public site only.
+   Preflight is intentionally NOT imported so the admin panel's
+   existing CSS keeps its current look and behaviour. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #070d1a;
+  --color-ink-2: #0a1120;
+  --color-ink-3: #0e1830;
+  --color-accent: #14b8a6;
+  --color-accent-2: #22d3ee;
+}
+
+/* The global stylesheet centres #root in a 1126px column (admin relies on
+   it). Release that only while the public layout is on screen. */
+#root:has(.public-site) {
+  width: 100%;
+  max-width: 100%;
+  border-inline: none;
+  text-align: left;
+}
+
+.public-site {
+  background-color: #070d1a;
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+.public-site *,
+.public-site *::before,
+.public-site *::after {
+  box-sizing: border-box;
+}
+
+.public-site h1,
+.public-site h2,
+.public-site h3,
+.public-site h4,
+.public-site p,
+.public-site ul {
+  margin: 0;
+}
+
+.public-site ul {
+  padding: 0;
+  list-style: none;
+}
+
+.public-site a {
+  text-decoration: none;
+}
+
+.public-site img {
+  max-width: 100%;
+  display: block;
+}
+
+.public-site button,
+.public-site input,
+.public-site textarea {
+  font: inherit;
+}
+
+.public-site ::selection {
+  background: rgba(20, 184, 166, 0.35);
+  color: #ffffff;
+}
+
+/* Scroll reveal (see components/public/ui.jsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float-soft {
+  animation: float-soft 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .float-soft {
+    animation: none;
+  }
+}

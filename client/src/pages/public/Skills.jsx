@@ -1,26 +1,20 @@
 import { useEffect, useState } from "react";
-import {
-  Code2,
-  Server,
-  Database,
-  Wrench,
-} from "lucide-react";
+import { Code2, Database, Server, Wrench } from "lucide-react";
 
 import api from "../../lib/api";
-import "./Skills.css";
+import { card, container, PageHeader, Reveal } from "../../components/public/ui";
 
 const categoryIcon = (title) => {
   const t = title.toLowerCase();
-  if (t.includes("back") || t.includes("server")) return <Server size={25} />;
-  if (t.includes("data")) return <Database size={25} />;
-  if (t.includes("tool") || t.includes("platform")) return <Wrench size={25} />;
-  return <Code2 size={25} />;
+  if (t.includes("back") || t.includes("server")) return <Server size={24} />;
+  if (t.includes("data")) return <Database size={24} />;
+  if (t.includes("tool") || t.includes("platform")) return <Wrench size={24} />;
+  return <Code2 size={24} />;
 };
 
 function Skills() {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
-
 
   useEffect(() => {
     api
@@ -44,50 +38,49 @@ function Skills() {
         // No database skills yet: keep showing Loading.
       })
       .catch((error) => console.error("Unable to load skills:", error));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
-    <section className="skills-section">
-      <div className="skills-container">
-        <div className="skills-heading">
-          <span>MY TECHNICAL EXPERTISE</span>
-          <h1>My <strong>Skills</strong></h1>
-          <p>
-            Technologies and tools I use to build modern web applications.
-          </p>
-        </div>
+    <section className={`${container} py-16 sm:py-20`}>
+      <PageHeader
+        label="MY TECHNICAL EXPERTISE"
+        title="My"
+        highlight="Skills"
+        description="Technologies and tools I use to build modern web applications."
+      />
 
-        {loading && <p>Loading skills...</p>}
-        <div className="skills-grid">
-          {!loading && categories.map((category, index) => (
-            <div className="skills-card" key={index}>
-              <div className="skills-card-heading">
-                <div className="skills-icon">
-                  {category.icon}
+      {loading ? (
+        <p className="mt-14 text-center text-slate-400">Loading skills...</p>
+      ) : (
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
+          {categories.map((category, index) => (
+            <Reveal key={category.title} delay={index * 80}>
+              <div className={`${card} h-full p-7`}>
+                <div className="flex items-center gap-4">
+                  <span className="rounded-xl bg-teal-400/15 p-3 text-teal-300">{category.icon}</span>
+                  <h2 className="font-display text-xl font-bold text-white">{category.title}</h2>
                 </div>
-                <h2>{category.title}</h2>
+                <div className="mt-7 space-y-5">
+                  {category.skills.map((skill) => (
+                    <div key={skill.name}>
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="font-medium text-slate-200">{skill.name}</span>
+                        <span className="text-teal-300">{skill.level}%</span>
+                      </div>
+                      <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.07]">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-teal-400 to-cyan-400"
+                          style={{ width: `${Math.min(100, Math.max(0, skill.level))}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
-
-              {category.skills.map((skill) => (
-                <div className="skill-item" key={skill.name}>
-                  <div className="skill-info">
-                    <span>{skill.name}</span>
-                    <span>{skill.level}%</span>
-                  </div>
-
-                  <div className="skill-track">
-                    <div
-                      className="skill-progress"
-                      style={{ width: `${skill.level}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
+            </Reveal>
           ))}
         </div>
-      </div>
+      )}
     </section>
   );
 }

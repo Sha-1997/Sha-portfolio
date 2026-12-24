@@ -1,18 +1,11 @@
 import { useEffect, useState } from "react";
-import {
-  GraduationCap,
-  CalendarDays,
-  MapPin,
-  Award,
-} from "lucide-react";
+import { Award, CalendarDays, GraduationCap, MapPin } from "lucide-react";
 
 import api from "../../lib/api";
-import "./Education.css";
+import { card, container, PageHeader, Reveal } from "../../components/public/ui";
 
 const formatPeriod = (item) => {
-  const start = item.startDate
-    ? new Date(item.startDate).getFullYear()
-    : "";
+  const start = item.startDate ? new Date(item.startDate).getFullYear() : "";
   const end = item.current
     ? "Present"
     : item.endDate
@@ -51,61 +44,61 @@ function Education() {
   }, []);
 
   return (
-    <section className="education-section">
-      <div className="education-container">
-        <div className="education-heading">
-          <span>MY ACADEMIC BACKGROUND</span>
-          <h1>My <strong>Education</strong></h1>
-          <p>
-            My academic qualifications and educational journey.
-          </p>
-        </div>
+    <section className={`${container} py-16 sm:py-20`}>
+      <PageHeader
+        label="MY ACADEMIC BACKGROUND"
+        title="My"
+        highlight="Education"
+        description="My academic qualifications and educational journey."
+      />
 
-        <div className="education-list">
-          {loading && <p>Loading education...</p>}
-          {!loading && education.map((item, index) => (
-            <article className="education-card" key={index}>
-              <div className="education-icon">
-                <GraduationCap size={30} />
-              </div>
-
-              <div className="education-content">
-                <span className="education-number">
-                  EDUCATION 0{index + 1}
-                </span>
-
-                <h2>{item.degree}</h2>
-                <h3>{item.institution}</h3>
-
-                <div className="education-meta">
+      {loading ? (
+        <p className="mt-14 text-center text-slate-400">Loading education...</p>
+      ) : (
+        <div className="mx-auto mt-14 grid max-w-4xl gap-6 md:grid-cols-2">
+          {education.map((item, index) => (
+            <Reveal key={`${item.institution}-${index}`} delay={index * 80}>
+              <article className={`${card} h-full p-7 transition-transform duration-300 hover:-translate-y-1`}>
+                <div className="flex items-start justify-between gap-4">
+                  <span className="rounded-xl bg-teal-400/15 p-3 text-teal-300">
+                    <GraduationCap size={26} />
+                  </span>
+                  <span className="font-display text-sm font-bold text-slate-600">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h2 className="mt-5 font-display text-xl font-bold leading-snug text-white">
+                  {item.degree}
+                </h2>
+                <h3 className="mt-1.5 font-medium text-teal-300">{item.institution}</h3>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-400">
                   {item.period && (
-                    <span>
-                      <CalendarDays size={15} />
+                    <span className="inline-flex items-center gap-1.5">
+                      <CalendarDays size={15} className="text-teal-400" />
                       {item.period}
                     </span>
                   )}
-
                   {item.location && (
-                    <span>
-                      <MapPin size={15} />
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin size={15} className="text-teal-400" />
                       {item.location}
                     </span>
                   )}
                 </div>
-
-                <p>{item.description}</p>
-
-                {item.grade && (
-                  <div className="education-grade">
-                    <Award size={16} />
-                    {item.grade}
-                  </div>
+                {item.description && (
+                  <p className="mt-4 text-sm leading-relaxed text-slate-400">{item.description}</p>
                 )}
-              </div>
-            </article>
+                {item.grade && (
+                  <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-teal-400/10 px-3.5 py-1.5 text-xs font-semibold text-teal-200">
+                    <Award size={14} />
+                    {item.grade}
+                  </p>
+                )}
+              </article>
+            </Reveal>
           ))}
         </div>
-      </div>
+      )}
     </section>
   );
 }
