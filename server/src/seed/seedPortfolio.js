@@ -1,4 +1,7 @@
 import { prisma } from "../config/prisma.js";
+import { resumePdfBase64 } from "./resumePdf.js";
+
+const resumeDataUrl = `data:application/pdf;base64,${resumePdfBase64}`;
 
 // One-time portfolio seed from Muhiyadheen Sha's Full Stack Developer resume.
 //
@@ -22,7 +25,7 @@ const profileData = {
   linkedinUrl: "https://www.linkedin.com/in/moidheensha",
   githubUrl: "https://github.com/sha-1997",
   websiteUrl: "https://sha-portfolio-five.vercel.app",
-  resumeUrl: null,
+  resumeUrl: resumeDataUrl,
 };
 
 // Skill levels are conservative estimates based on years of use; they can be
@@ -338,6 +341,17 @@ export async function seedPortfolioIfEmpty() {
       console.log("Portfolio seed: inserted profile.");
     } else {
       console.log("Portfolio seed: profile already exists, skipping.");
+
+      // Fill in the resume PDF only when none is set yet. A resume uploaded
+      // later in the admin panel is never overwritten.
+      const profile = await prisma.profile.findFirst();
+      if (profile && !profile.resumeUrl) {
+        await prisma.profile.update({
+          where: { id: profile.id },
+          data: { resumeUrl: resumeDataUrl },
+        });
+        console.log("Portfolio seed: saved resume PDF into profile.");
+      }
     }
   } catch (error) {
     console.error("Portfolio seed: failed to seed profile:", error.message);
