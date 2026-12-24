@@ -48,7 +48,7 @@ export function PageHeader({ label, title, highlight, description }) {
       <span className="inline-block rounded-full border border-solid border-teal-300/40 bg-teal-400/[0.12] px-4 py-1.5 text-[11px] font-semibold tracking-[0.22em] text-teal-200 shadow-[0_0_24px_-6px_rgba(20,184,166,0.9)] backdrop-blur">
         {label}
       </span>
-      <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+      <h1 className="mt-5 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
         {title}{" "}
         {highlight && <span className="gradient-text-animated">{highlight}</span>}
       </h1>

@@ -128,10 +128,10 @@ function Home() {
             Open to opportunities in Dubai
           </span>
 
-          <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl">
+          <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl">
             {fullName}
           </h1>
-          <p className="gradient-text-animated mt-3 font-display text-3xl font-bold tracking-tight drop-shadow-[0_0_22px_rgba(45,212,191,0.35)] sm:text-4xl">
+          <p className="gradient-text-animated mt-3 font-display text-2xl font-bold tracking-tight drop-shadow-[0_0_22px_rgba(45,212,191,0.35)] sm:text-3xl">
             {profile.professionalTitle}
           </p>
           <svg aria-hidden="true" className="mt-2 h-3 w-64 max-w-full text-teal-300/80" viewBox="0 0 260 12" fill="none" preserveAspectRatio="none">

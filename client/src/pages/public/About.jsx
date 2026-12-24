@@ -88,7 +88,7 @@ function About() {
         </Reveal>
 
         <Reveal delay={100}>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-white">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-white">
             I&apos;m {profile.fullName}
           </h2>
           <p className="mt-2 font-display text-lg font-semibold text-teal-300">
@@ -120,7 +120,7 @@ function About() {
       </div>
 
       <Reveal className="mt-20">
-        <h2 className="text-center font-display text-3xl font-bold tracking-tight text-white">
+        <h2 className="text-center font-display text-2xl font-bold tracking-tight text-white">
           What I <span className="text-teal-300">Do</span>
         </h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

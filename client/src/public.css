@@ -232,6 +232,22 @@
   animation: float-soft 7.5s ease-in-out 0.6s infinite;
 }
 
+@keyframes fab-pulse {
+  0% {
+    box-shadow: 0 10px 30px -8px rgba(37, 211, 102, 0.7), 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+  70% {
+    box-shadow: 0 10px 30px -8px rgba(37, 211, 102, 0.7), 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 10px 30px -8px rgba(37, 211, 102, 0.7), 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.fab-pulse {
+  animation: fab-pulse 2.4s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
@@ -244,7 +260,8 @@
   .glow-orb,
   .pulse-dot,
   .gradient-text-animated,
-  .orbit-ring {
+  .orbit-ring,
+  .fab-pulse {
     animation: none;
   }
 }
