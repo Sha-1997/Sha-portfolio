@@ -47,6 +47,7 @@ const skillsData = [
   { name: "JavaScript", category: "Frontend Development", level: 88, featured: true },
   { name: "HTML5", category: "Frontend Development", level: 90 },
   { name: "CSS3", category: "Frontend Development", level: 90 },
+  { name: "Tailwind CSS", category: "Frontend Development", level: 85, featured: true },
   { name: "Bootstrap", category: "Frontend Development", level: 85 },
   { name: "jQuery", category: "Frontend Development", level: 85 },
   { name: "AJAX", category: "Frontend Development", level: 85 },
@@ -384,6 +385,28 @@ export async function seedPortfolioIfEmpty() {
   }
 
   await seedTable("skills", prisma.skill, skillsData, placeholderChecks.skill);
+
+  // Tailwind CSS was added after the first seed: insert it only if missing,
+  // never touching skills edited in the admin panel.
+  try {
+    const tailwind = await prisma.skill.findFirst({
+      where: { name: "Tailwind CSS" },
+    });
+    if (!tailwind) {
+      await prisma.skill.create({
+        data: {
+          name: "Tailwind CSS",
+          category: "Frontend Development",
+          level: 85,
+          featured: true,
+          sortOrder: 6,
+        },
+      });
+      console.log("Portfolio seed: inserted Tailwind CSS skill.");
+    }
+  } catch (error) {
+    console.error("Portfolio seed: failed to add Tailwind CSS:", error.message);
+  }
   await seedTable("experiences", prisma.experience, experiencesData, null);
   await seedTable(
     "education",

@@ -3,6 +3,7 @@ import { Code2, Database, Server, Wrench } from "lucide-react";
 
 import api from "../../lib/api";
 import { card, container, PageHeader, Reveal } from "../../components/public/ui";
+import { SkillIcon } from "../../components/public/SkillIcon";
 
 const categoryIcon = (title) => {
   const t = title.toLowerCase();
@@ -64,7 +65,10 @@ function Skills() {
                   {category.skills.map((skill) => (
                     <div key={skill.name}>
                       <div className="flex items-center justify-between text-sm">
-                        <span className="font-medium text-slate-200">{skill.name}</span>
+                        <span className="inline-flex items-center gap-2 font-medium text-slate-200">
+                          <SkillIcon name={skill.name} size={17} />
+                          {skill.name}
+                        </span>
                         <span className="text-teal-300">{skill.level}%</span>
                       </div>
                       <div className="mt-2 h-2 overflow-hidden rounded-full border border-solid border-teal-300/[0.12] bg-white/[0.07]">

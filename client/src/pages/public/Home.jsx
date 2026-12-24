@@ -16,6 +16,16 @@ import {
 
 import api from "../../lib/api";
 import { container, chip, Loading, Reveal } from "../../components/public/ui";
+import { SkillIcon } from "../../components/public/SkillIcon";
+
+/* Key technologies shown first in the hero, in this order, when they exist
+   in the database skills. Remaining database skills follow after them. */
+const skillPriority = [
+  "react.js", "react", "typescript", "javascript", "node.js", "nodejs",
+  "laravel", "core php", "php", "wordpress", "tailwind css", "tailwindcss",
+  "html5", "html", "css3", "css", "mysql", "postgresql", "codeigniter",
+  "rest apis", "docker", "aws", "git", "github", "bootstrap", "jquery",
+];
 
 function Home() {
   const [profile, setProfile] = useState(null);
@@ -40,10 +50,20 @@ function Home() {
       .then((response) => {
         const records = response.data?.skills;
         if (Array.isArray(records)) {
+          const rank = (skill) => {
+            const index = skillPriority.indexOf(
+              (skill.name || "").trim().toLowerCase()
+            );
+            return index === -1 ? skillPriority.length : index;
+          };
           setTopSkills(
             [...records]
-              .sort((a, b) => (b.level ?? 0) - (a.level ?? 0))
-              .slice(0, 5)
+              .sort(
+                (a, b) =>
+                  rank(a) - rank(b) ||
+                  (a.sortOrder ?? 0) - (b.sortOrder ?? 0)
+              )
+              .slice(0, 16)
               .map((skill) => skill.name)
           );
         }
@@ -175,7 +195,7 @@ function Home() {
             <div className="mt-9 flex flex-wrap gap-2.5">
               {topSkills.map((name) => (
                 <span key={name} className={chip}>
-                  <Code2 size={13} className="text-teal-400" />
+                  <SkillIcon name={name} size={15} />
                   {name}
                 </span>
               ))}
