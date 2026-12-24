@@ -71,15 +71,15 @@ function About() {
       />
 
       <div className="mt-14 grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr]">
-        <Reveal className="relative mx-auto w-full max-w-sm lg:sticky lg:top-28">
+        <Reveal className="relative mx-auto w-full max-w-[300px] sm:max-w-sm lg:sticky lg:top-28">
           <div aria-hidden="true" className="glow-orb inset-4 bg-teal-500/[0.26]" />
           <div aria-hidden="true" className="orbit-ring absolute -inset-4 rounded-[3rem] border border-dashed border-teal-300/[0.2]" />
           <div className="photo-frame relative">
             <div>
             {profile.profileImage ? (
-              <img src={profile.profileImage} alt={profile.fullName} className="aspect-[4/5] w-full object-cover" />
+              <img src={profile.profileImage} alt={profile.fullName} className="aspect-square w-full object-cover object-top sm:aspect-[4/5]" />
             ) : (
-              <div className="flex aspect-[4/5] w-full items-center justify-center text-slate-500">
+              <div className="flex aspect-square w-full items-center justify-center text-slate-500 sm:aspect-[4/5]">
                 <Code2 size={48} />
               </div>
             )}

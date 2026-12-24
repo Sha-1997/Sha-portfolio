@@ -1,7 +1,17 @@
+import { createHash } from "crypto";
 import { prisma } from "../config/prisma.js";
 import { resumePdfBase64 } from "./resumePdf.js";
+import { profileImageBase64 } from "./profileImage.js";
 
 const resumeDataUrl = `data:application/pdf;base64,${resumePdfBase64}`;
+const profileImageDataUrl = `data:image/jpeg;base64,${profileImageBase64}`;
+
+// SHA-256 of the previous profile image data URL (his earlier admin upload,
+// 64,815 chars). The themed image replaces it only when the stored value is
+// exactly that old upload, or empty — a photo uploaded later in the admin
+// panel is never overwritten on restart/redeploy.
+const previousProfileImageSha256 =
+  "279ff3cc8d317a44a6419c34bd5b77d968b530478174625de4d8856e628a1c45";
 
 // One-time portfolio seed from Muhiyadheen Sha's Full Stack Developer resume.
 //
@@ -16,7 +26,7 @@ const resumeDataUrl = `data:application/pdf;base64,${resumePdfBase64}`;
 const profileData = {
   fullName: "Muhiyadheen Sha",
   professionalTitle: "Full Stack Web Developer",
-  profileImage: null,
+  profileImage: profileImageDataUrl,
   about:
     "Full Stack Web Developer with 4+ years of experience, including 2 years in the UAE, developing and maintaining websites and web applications with React, Node.js, PHP (Laravel, CodeIgniter), and WordPress. Experienced in modern front-end interfaces, back-end development, MySQL and PostgreSQL integration, REST APIs and third-party integrations, and in deploying, hosting, and troubleshooting live sites using Git, GitHub, Docker, and AWS.",
   email: "moidheensha1997@gmail.com",
@@ -351,6 +361,22 @@ export async function seedPortfolioIfEmpty() {
           data: { resumeUrl: resumeDataUrl },
         });
         console.log("Portfolio seed: saved resume PDF into profile.");
+      }
+
+      // Replace the previous profile photo with the themed one only when the
+      // stored image is still that exact old upload (hash match) or empty.
+      if (profile) {
+        const currentImage = profile.profileImage || "";
+        const currentHash = currentImage
+          ? createHash("sha256").update(currentImage).digest("hex")
+          : null;
+        if (!currentImage || currentHash === previousProfileImageSha256) {
+          await prisma.profile.update({
+            where: { id: profile.id },
+            data: { profileImage: profileImageDataUrl },
+          });
+          console.log("Portfolio seed: saved themed profile image.");
+        }
       }
     }
   } catch (error) {

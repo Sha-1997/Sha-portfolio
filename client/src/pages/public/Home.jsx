@@ -209,7 +209,7 @@ function Home() {
           </div>
         </Reveal>
 
-        <Reveal delay={120} className="relative mx-auto w-full max-w-sm lg:max-w-none">
+        <Reveal delay={120} className="relative mx-auto w-full max-w-[300px] sm:max-w-sm lg:max-w-none">
           <div aria-hidden="true" className="glow-orb inset-4 bg-teal-500/[0.28]" />
           <div aria-hidden="true" className="orbit-ring absolute -inset-5 rounded-[3rem] border border-dashed border-teal-300/[0.22]" />
           <div aria-hidden="true" className="absolute -inset-2 rounded-[2.4rem] border border-solid border-cyan-300/[0.14]" />
@@ -219,10 +219,10 @@ function Home() {
               <img
                 src={profile.profileImage}
                 alt={fullName}
-                className="aspect-[4/5] w-full object-cover"
+                className="aspect-square w-full object-cover object-top sm:aspect-[4/5]"
               />
             ) : (
-              <div className="flex aspect-[4/5] w-full items-center justify-center text-slate-500">
+              <div className="flex aspect-square w-full items-center justify-center text-slate-500 sm:aspect-[4/5]">
                 <Code2 size={48} />
               </div>
             )}
@@ -246,7 +246,7 @@ function Home() {
             <span className="text-slate-400">{"}"};</span>
           </div>
 
-          <div className="float-soft absolute -right-3 top-24 flex items-center gap-3 rounded-2xl border border-solid border-teal-300/[0.28] bg-gradient-to-br from-white/[0.12] to-teal-400/[0.08] px-4 py-3 shadow-[0_20px_50px_-16px_rgba(0,0,0,0.85),0_0_36px_-14px_rgba(20,184,166,0.9)] backdrop-blur-xl sm:-right-6">
+          <div className="float-soft absolute -right-2 top-20 sm:top-24 flex items-center gap-3 rounded-2xl border border-solid border-teal-300/[0.28] bg-gradient-to-br from-white/[0.12] to-teal-400/[0.08] px-4 py-3 shadow-[0_20px_50px_-16px_rgba(0,0,0,0.85),0_0_36px_-14px_rgba(20,184,166,0.9)] backdrop-blur-xl sm:-right-6">
             <span className="rounded-xl bg-gradient-to-br from-teal-400/35 to-cyan-400/20 p-2 text-teal-100 shadow-[0_0_18px_-4px_rgba(20,184,166,0.9)]">
               <Briefcase size={20} />
             </span>
@@ -257,7 +257,7 @@ function Home() {
           </div>
 
           {profile.location && (
-            <div className="float-soft-delay absolute -left-3 bottom-8 flex items-center gap-3 rounded-2xl border border-solid border-teal-300/[0.28] bg-gradient-to-br from-white/[0.12] to-teal-400/[0.08] px-4 py-3 shadow-[0_20px_50px_-16px_rgba(0,0,0,0.85),0_0_36px_-14px_rgba(20,184,166,0.9)] backdrop-blur-xl sm:-left-6">
+            <div className="float-soft-delay absolute -left-2 bottom-6 sm:bottom-8 flex items-center gap-3 rounded-2xl border border-solid border-teal-300/[0.28] bg-gradient-to-br from-white/[0.12] to-teal-400/[0.08] px-4 py-3 shadow-[0_20px_50px_-16px_rgba(0,0,0,0.85),0_0_36px_-14px_rgba(20,184,166,0.9)] backdrop-blur-xl sm:-left-6">
               <span className="rounded-xl bg-gradient-to-br from-teal-400/35 to-cyan-400/20 p-2 text-teal-100 shadow-[0_0_18px_-4px_rgba(20,184,166,0.9)]">
                 <MapPin size={20} />
               </span>
