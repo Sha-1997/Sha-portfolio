@@ -1,5 +1,6 @@
 
 import { prisma } from "../config/prisma.js";
+import { sendContactNotification } from "../utils/mailer.js";
 
 // GET all contact messages
 export const getMessages = async (req, res) => {
@@ -177,6 +178,16 @@ export const createMessage = async (req, res) => {
         subject: subject.trim(),
         message: message.trim(),
       },
+    });
+
+    // Email notification (fire-and-forget: never blocks or fails the response)
+    sendContactNotification({
+      name: newMessage.name,
+      email: newMessage.email,
+      subject: newMessage.subject,
+      message: newMessage.message,
+    }).catch((error) => {
+      console.error("Contact email notification error:", error);
     });
 
     return res.status(201).json({
