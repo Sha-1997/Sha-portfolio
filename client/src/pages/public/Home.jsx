@@ -58,6 +58,53 @@ function Home() {
       ? nameParts[nameParts.length - 1]
       : "";
 
+  // One button, both actions: preview the CV in a new tab AND download it.
+  const handleDownloadCv = (event) => {
+    event.preventDefault();
+
+    const resumeUrl = profile.resumeUrl;
+    if (!resumeUrl) return;
+
+    let previewUrl = resumeUrl;
+    let objectUrl = null;
+
+    if (resumeUrl.startsWith("data:")) {
+      // Chrome blocks top-level navigation to data: URLs, so convert the
+      // stored base64 PDF to a Blob URL that can be previewed and downloaded.
+      const [header, base64] = resumeUrl.split(",");
+      const mimeType =
+        header.match(/data:([^;]+)/)?.[1] || "application/pdf";
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+
+      for (let i = 0; i < binary.length; i += 1) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+
+      objectUrl = URL.createObjectURL(
+        new Blob([bytes], { type: mimeType })
+      );
+      previewUrl = objectUrl;
+    }
+
+    // Open the preview first, synchronously in the click handler,
+    // so popup blockers allow it.
+    window.open(previewUrl, "_blank", "noopener,noreferrer");
+
+    // Then trigger the download of the same file.
+    const downloadLink = document.createElement("a");
+    downloadLink.href = previewUrl;
+    downloadLink.download = "Muhiyadheen_Sha_Resume.pdf";
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+
+    if (objectUrl) {
+      // Keep the Blob URL alive long enough for the preview tab to load.
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+    }
+  };
+
   return (
     <section className="home-section">
       <div className="home-container">
@@ -103,9 +150,7 @@ function Home() {
                 href={profile.resumeUrl}
                 target="_blank"
                 rel="noreferrer"
-                {...(profile.resumeUrl.startsWith("data:")
-                  ? { download: "Muhiyadheen_Sha_Resume.pdf" }
-                  : {})}
+                onClick={handleDownloadCv}
                 className="home-secondary-button"
               >
                 <Download size={17} />
