@@ -14,8 +14,31 @@ const profileFields = [
   "resumeUrl",
 ];
 
-const validateUrl = (value, fieldName) => {
+const DATA_URL_RULES = {
+  profileImage: {
+    pattern: /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/,
+    maxLength: 1500000,
+    message: "Profile image upload is invalid or too large.",
+  },
+  resumeUrl: {
+    pattern: /^data:application\/pdf;base64,[A-Za-z0-9+/=\s]+$/,
+    maxLength: 3000000,
+    message: "Resume upload must be a PDF smaller than 2MB.",
+  },
+};
+
+const validateUrl = (value, fieldName, field) => {
   if (!value) return null;
+
+  if (typeof value === "string" && value.startsWith("data:")) {
+    const rule = DATA_URL_RULES[field];
+
+    if (!rule || value.length > rule.maxLength || !rule.pattern.test(value)) {
+      return rule ? rule.message : `${fieldName} must be a valid URL.`;
+    }
+
+    return null;
+  }
 
   try {
     const url = new URL(value);
@@ -87,7 +110,7 @@ export const updateProfile = async (req, res) => {
     ];
 
     for (const [field, label] of urlFields) {
-      const error = validateUrl(req.body[field], label);
+      const error = validateUrl(req.body[field], label, field);
 
       if (error) {
         return res.status(400).json({

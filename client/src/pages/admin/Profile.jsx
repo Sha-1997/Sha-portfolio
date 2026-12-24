@@ -10,6 +10,8 @@ import {
   FileText,
   Save,
   Image,
+  Upload,
+  Trash2,
 } from "lucide-react";
 import api from "../../lib/api";
 import "./Profile.css";
@@ -27,6 +29,49 @@ const initialForm = {
   websiteUrl: "",
   resumeUrl: "",
 };
+
+const isDataUrl = (value) =>
+  typeof value === "string" && value.startsWith("data:");
+
+// Downscale an uploaded image to max 800x800 and return a JPEG data URL,
+// so it can be stored in the database without external file storage.
+const resizeImageToDataUrl = (file) =>
+  new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const img = new window.Image();
+
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+
+      const maxSize = 800;
+      const scale = Math.min(1, maxSize / img.width, maxSize / img.height);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+
+      const context = canvas.getContext("2d");
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      resolve(canvas.toDataURL("image/jpeg", 0.85));
+    };
+
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error("Could not read that image file."));
+    };
+
+    img.src = objectUrl;
+  });
+
+const readFileAsDataUrl = (file) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Could not read that file."));
+    reader.readAsDataURL(file);
+  });
 
 function Profile() {
   const [form, setForm] = useState(initialForm);
@@ -71,6 +116,66 @@ function Profile() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleImageUpload = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+
+    if (!file) return;
+
+    setError("");
+    setSuccess("");
+
+    if (!file.type.startsWith("image/")) {
+      setError("Please choose an image file (JPG, PNG, or WebP).");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Profile image must be smaller than 5MB.");
+      return;
+    }
+
+    try {
+      const dataUrl = await resizeImageToDataUrl(file);
+      setForm((previous) => ({ ...previous, profileImage: dataUrl }));
+      setSuccess("Image ready. Click Save Profile to save it.");
+    } catch (err) {
+      setError(err.message || "Could not read that image file.");
+    }
+  };
+
+  const handleResumeUpload = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+
+    if (!file) return;
+
+    setError("");
+    setSuccess("");
+
+    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+      setError("Please choose a PDF file for your resume.");
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      setError("Resume PDF must be smaller than 2MB.");
+      return;
+    }
+
+    try {
+      const dataUrl = await readFileAsDataUrl(file);
+      setForm((previous) => ({ ...previous, resumeUrl: dataUrl }));
+      setSuccess("Resume ready. Click Save Profile to save it.");
+    } catch (err) {
+      setError(err.message || "Could not read that file.");
+    }
+  };
+
+  const clearField = (field) => {
+    setForm((previous) => ({ ...previous, [field]: "" }));
   };
 
   const handleChange = (event) => {
@@ -139,18 +244,40 @@ function Profile() {
             </div>
           </div>
 
-          <div className="profile-image-preview">
-            {form.profileImage ? (
-              <img
-                src={form.profileImage}
-                alt="Profile preview"
-                onError={(event) => {
-                  event.currentTarget.style.display = "none";
-                }}
-              />
-            ) : (
-              <UserRound size={35} />
-            )}
+          <div className="profile-image-row">
+            <div className="profile-image-preview">
+              {form.profileImage ? (
+                <img
+                  key={`${form.profileImage.length}-${form.profileImage.slice(0, 64)}`}
+                  src={form.profileImage}
+                  alt="Profile preview"
+                />
+              ) : (
+                <UserRound size={35} />
+              )}
+            </div>
+
+            <div className="profile-upload-actions">
+              <label className="profile-upload-button">
+                <Upload size={15} /> Upload Profile Image
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageUpload}
+                  hidden
+                />
+              </label>
+
+              {form.profileImage && (
+                <button
+                  type="button"
+                  className="profile-remove-button"
+                  onClick={() => clearField("profileImage")}
+                >
+                  <Trash2 size={15} /> Remove
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="profile-form-grid">
@@ -183,9 +310,13 @@ function Profile() {
               <input
                 type="url"
                 name="profileImage"
-                value={form.profileImage}
+                value={isDataUrl(form.profileImage) ? "" : form.profileImage}
                 onChange={handleChange}
-                placeholder="https://example.com/profile.jpg"
+                placeholder={
+                  isDataUrl(form.profileImage)
+                    ? "Uploaded image saved (or paste an image URL to replace it)"
+                    : "https://example.com/profile.jpg"
+                }
               />
             </div>
 
@@ -311,14 +442,40 @@ function Profile() {
             </div>
           </div>
 
+          <div className="profile-upload-actions profile-resume-actions">
+            <label className="profile-upload-button">
+              <Upload size={15} /> Upload Resume PDF
+              <input
+                type="file"
+                accept="application/pdf,.pdf"
+                onChange={handleResumeUpload}
+                hidden
+              />
+            </label>
+
+            {form.resumeUrl && (
+              <button
+                type="button"
+                className="profile-remove-button"
+                onClick={() => clearField("resumeUrl")}
+              >
+                <Trash2 size={15} /> Remove
+              </button>
+            )}
+          </div>
+
           <div className="profile-field">
             <label>Resume URL</label>
             <input
               type="url"
               name="resumeUrl"
-              value={form.resumeUrl}
+              value={isDataUrl(form.resumeUrl) ? "" : form.resumeUrl}
               onChange={handleChange}
-              placeholder="https://example.com/resume.pdf"
+              placeholder={
+                isDataUrl(form.resumeUrl)
+                  ? "Resume uploaded (or paste a resume URL to replace it)"
+                  : "https://example.com/resume.pdf"
+              }
             />
           </div>
 
@@ -327,10 +484,13 @@ function Profile() {
               href={form.resumeUrl}
               target="_blank"
               rel="noreferrer"
+              {...(isDataUrl(form.resumeUrl)
+                ? { download: "Muhiyadheen_Sha_Resume.pdf" }
+                : {})}
               className="profile-resume-preview"
             >
               <FileText size={17} />
-              Preview Resume
+              {isDataUrl(form.resumeUrl) ? "Resume uploaded — Preview" : "Preview Resume"}
             </a>
           )}
         </div>

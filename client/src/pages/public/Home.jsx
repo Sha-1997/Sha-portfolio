@@ -103,6 +103,9 @@ function Home() {
                 href={profile.resumeUrl}
                 target="_blank"
                 rel="noreferrer"
+                {...(profile.resumeUrl.startsWith("data:")
+                  ? { download: "Muhiyadheen_Sha_Resume.pdf" }
+                  : {})}
                 className="home-secondary-button"
               >
                 <Download size={17} />

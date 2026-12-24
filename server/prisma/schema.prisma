@@ -110,7 +110,7 @@ model Profile {
   id              Int      @id @default(autoincrement())
   fullName        String   @db.VarChar(150)
   professionalTitle String  @db.VarChar(200)
-  profileImage    String?  @db.VarChar(500)
+  profileImage    String?  @db.LongText
   about           String?  @db.Text
   email           String?  @db.VarChar(150)
   phone           String?  @db.VarChar(50)
@@ -118,7 +118,7 @@ model Profile {
   linkedinUrl     String?  @db.VarChar(500)
   githubUrl       String?  @db.VarChar(500)
   websiteUrl      String?  @db.VarChar(500)
-  resumeUrl       String?  @db.VarChar(500)
+  resumeUrl       String?  @db.LongText
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
