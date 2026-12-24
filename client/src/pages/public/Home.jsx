@@ -34,7 +34,8 @@ function Home() {
     fetchProfile();
   }, []);
 
-  if (loading) {
+  // Only database profile data is shown; until it exists, show Loading.
+  if (loading || !profile) {
     return (
       <section className="home-section">
         <div className="home-container">
@@ -44,9 +45,8 @@ function Home() {
     );
   }
 
-  // Fallback text below is shown only if the API fails or no profile exists.
-  const fullName = profile?.fullName || "Muhiyadheen Sha";
-  const nameParts = fullName.trim().split(/\s+/);
+  const fullName = profile.fullName || "";
+  const nameParts = fullName.trim().split(/\s+/).filter(Boolean);
 
   const firstName =
     nameParts.length > 1
@@ -76,17 +76,16 @@ function Home() {
           </h1>
 
           <h2>
-            {profile?.professionalTitle || "Full Stack Developer"}
+            {profile.professionalTitle}
           </h2>
 
           <p className="home-description">
-            {profile?.about ||
-              "I build modern, responsive and scalable web applications using React, Node.js, JavaScript and database technologies. Passionate about creating practical digital solutions with clean code and great user experiences."}
+            {profile.about}
           </p>
 
           <div className="home-location">
             <MapPin size={16} />
-            {profile?.location || "Dubai, United Arab Emirates"}
+            {profile.location}
           </div>
 
           <div className="home-buttons">
@@ -99,22 +98,23 @@ function Home() {
               <ArrowRight size={17} />
             </RouterLink>
 
-            <a
-              href={profile?.resumeUrl || "/resume.pdf"}
-              target={profile?.resumeUrl ? "_blank" : undefined}
-              rel={profile?.resumeUrl ? "noreferrer" : undefined}
-              download={!profile?.resumeUrl}
-              className="home-secondary-button"
-            >
-              <Download size={17} />
-              Download CV
-            </a>
+            {profile.resumeUrl && (
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="home-secondary-button"
+              >
+                <Download size={17} />
+                Download CV
+              </a>
+            )}
 
           </div>
 
           <div className="home-socials">
 
-            {profile?.githubUrl && (
+            {profile.githubUrl && (
               <a
                 href={profile.githubUrl}
                 target="_blank"
@@ -125,7 +125,7 @@ function Home() {
               </a>
             )}
 
-            {profile?.linkedinUrl && (
+            {profile.linkedinUrl && (
               <a
                 href={profile.linkedinUrl}
                 target="_blank"
@@ -136,7 +136,7 @@ function Home() {
               </a>
             )}
 
-            {profile?.email && (
+            {profile.email && (
               <a
                 href={`mailto:${profile.email}`}
                 aria-label="Email"
@@ -152,15 +152,13 @@ function Home() {
         <div className="home-visual">
   <div className="home-image-wrapper">
 
-    <img
-      src={profile?.profileImage || "/images/linkedin-photo.png"}
-      alt={fullName}
-      className="home-profile-image"
-      onError={(e) => {
-        e.currentTarget.onerror = null;
-        e.currentTarget.src = "/images/linkedin-photo.png";
-      }}
-    />
+    {profile.profileImage && (
+      <img
+        src={profile.profileImage}
+        alt={fullName}
+        className="home-profile-image"
+      />
+    )}
 
     <div className="floating-card floating-card-one">
       <span>4+</span>

@@ -21,51 +21,6 @@ function Skills() {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Shown only if the API fails or no skills are added in the admin panel yet.
-  const fallbackCategories = [
-    {
-      title: "Frontend Development",
-      icon: <Code2 size={25} />,
-      skills: [
-        { name: "HTML5", level: 90 },
-        { name: "CSS3", level: 85 },
-        { name: "JavaScript", level: 85 },
-        { name: "React.js", level: 80 },
-        { name: "Bootstrap", level: 85 },
-      ],
-    },
-    {
-      title: "Backend Development",
-      icon: <Server size={25} />,
-      skills: [
-        { name: "Node.js", level: 80 },
-        { name: "Express.js", level: 80 },
-        { name: "PHP", level: 85 },
-        { name: "CodeIgniter", level: 85 },
-        { name: "REST APIs", level: 80 },
-      ],
-    },
-    {
-      title: "Database Management",
-      icon: <Database size={25} />,
-      skills: [
-        { name: "MySQL", level: 85 },
-        { name: "SQL", level: 85 },
-        { name: "Prisma ORM", level: 75 },
-      ],
-    },
-    {
-      title: "Tools & Platforms",
-      icon: <Wrench size={25} />,
-      skills: [
-        { name: "Git & GitHub", level: 80 },
-        { name: "Docker", level: 70 },
-        { name: "AWS", level: 65 },
-        { name: "Postman", level: 80 },
-        { name: "VS Code", level: 90 },
-      ],
-    },
-  ];
 
   useEffect(() => {
     api
@@ -81,15 +36,14 @@ function Skills() {
               group = { title, icon: categoryIcon(title), skills: [] };
               grouped.push(group);
             }
-            group.skills.push({ name: skill.name, level: skill.level ?? 80 });
+            group.skills.push({ name: skill.name, level: skill.level ?? 0 });
           }
           setCategories(grouped);
-        } else {
-          setCategories(fallbackCategories);
+          setLoading(false);
         }
+        // No database skills yet: keep showing Loading.
       })
-      .catch(() => setCategories(fallbackCategories))
-      .finally(() => setLoading(false));
+      .catch((error) => console.error("Unable to load skills:", error));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

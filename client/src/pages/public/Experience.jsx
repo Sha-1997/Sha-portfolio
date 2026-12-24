@@ -25,76 +25,6 @@ function Experience() {
   const [experiences, setExperiences] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Shown only if the API fails or no experience is added in the admin panel yet.
-  const fallbackExperiences = [
-    {
-      role: "Full Stack Developer",
-      company: "JovianeX Technologies",
-      location: "Dubai, UAE",
-      period: "2026",
-      type: "Project Experience",
-      current: false,
-      description:
-        "Worked on developing an AI-powered job portal using modern full-stack technologies.",
-      responsibilities: [
-        "Developed frontend interfaces using React.",
-        "Built backend APIs using Node.js and Express.js.",
-        "Worked with SQL databases and API integrations.",
-        "Used Docker for application development and deployment workflows.",
-      ],
-      technologies: ["React.js", "Node.js", "Express.js", "SQL", "Docker"],
-    },
-    {
-      role: "Computer Programmer",
-      company: "Excellence Code Marketing LLC",
-      location: "UAE",
-      period: "March 2024 – January 2026",
-      type: "Full-time",
-      current: false,
-      description:
-        "Developed and maintained web applications, customized existing systems and implemented database-driven features.",
-      responsibilities: [
-        "Developed web applications using PHP and CodeIgniter 3.",
-        "Worked with MySQL databases and SQL queries.",
-        "Implemented frontend functionality using JavaScript and jQuery.",
-        "Customized WordPress websites and existing applications.",
-        "Worked on booking and management system enhancements.",
-      ],
-      technologies: ["PHP", "CodeIgniter", "MySQL", "JavaScript", "jQuery", "WordPress"],
-    },
-    {
-      role: "Software Developer",
-      company: "National Informatics Centre (NIC)",
-      location: "India",
-      period: "August 2022 – January 2024",
-      type: "Professional Experience",
-      current: false,
-      description:
-        "Worked on software development and application-related technical tasks.",
-      responsibilities: [
-        "Supported application development and maintenance.",
-        "Worked with programming and database technologies.",
-        "Assisted with troubleshooting and technical improvements.",
-      ],
-      technologies: ["Web Development", "SQL", "Programming"],
-    },
-    {
-      role: "Junior Developer",
-      company: "Lapiz",
-      location: "India",
-      period: "January 2021 – June 2022",
-      type: "Professional Experience",
-      current: false,
-      description:
-        "Started my professional development journey working on software and web-related tasks.",
-      responsibilities: [
-        "Assisted with software development activities.",
-        "Worked on application maintenance and debugging.",
-        "Developed practical programming and problem-solving skills.",
-      ],
-      technologies: ["Programming", "Web Development", "SQL"],
-    },
-  ];
 
   useEffect(() => {
     api
@@ -108,19 +38,18 @@ function Experience() {
               company: item.company,
               location: item.location || "",
               period: formatPeriod(item),
-              type: item.employmentType || "Professional Experience",
+              type: item.employmentType || "",
               current: Boolean(item.current),
               description: item.description || "",
               responsibilities: [],
               technologies: [],
             }))
           );
-        } else {
-          setExperiences(fallbackExperiences);
+          setLoading(false);
         }
+        // No database experience yet: keep showing Loading.
       })
-      .catch(() => setExperiences(fallbackExperiences))
-      .finally(() => setLoading(false));
+      .catch((error) => console.error("Unable to load experience:", error));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

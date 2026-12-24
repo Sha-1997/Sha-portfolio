@@ -30,7 +30,8 @@ function About() {
     fetchProfile();
   }, []);
 
-  if (loading) {
+  // Only database profile data is shown; until it exists, show Loading.
+  if (loading || !profile) {
     return (
       <section className="about-section">
         <div className="about-container">
@@ -88,16 +89,15 @@ function About() {
 
           <div className="about-text">
             <h2>
-              I'm {profile?.fullName || "Muhiyadheen Sha"}
+              I'm {profile.fullName}
             </h2>
 
             <h3>
-              {profile?.professionalTitle || "Full Stack Developer"}
+              {profile.professionalTitle}
             </h3>
 
             <p>
-              {profile?.about ||
-                "I am a software developer passionate about building modern web applications and practical digital solutions."}
+              {profile.about}
             </p>
 
             <p>
@@ -118,7 +118,7 @@ function About() {
               <div>
                 <span>Location</span>
                 <strong>
-                  {profile?.location || "Dubai, UAE"}
+                  {profile.location}
                 </strong>
               </div>
 
@@ -135,7 +135,7 @@ function About() {
               <div>
                 <span>Specialization</span>
                 <strong>
-                  {profile?.professionalTitle || "Full Stack Development"}
+                  {profile.professionalTitle}
                 </strong>
               </div>
 

@@ -7,18 +7,19 @@ import "./Projects.css";
 function Projects() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
   useEffect(() => {
     const fetchProjects = async () => {
       try {
         const response = await api.get("/projects/public");
         const data = response.data?.projects;
-        setProjects(Array.isArray(data) ? data : []);
+        if (Array.isArray(data) && data.length > 0) {
+          setProjects(data);
+          setLoading(false);
+        }
+        // No database projects yet: keep showing Loading.
       } catch (err) {
-        setError("Unable to load projects. Please try again later.");
-      } finally {
-        setLoading(false);
+        console.error("Unable to load projects:", err);
       }
     };
 
@@ -38,21 +39,7 @@ function Projects() {
 
         {loading && <p className="projects-message">Loading projects...</p>}
 
-        {!loading && error && (
-          <p className="projects-message">{error}</p>
-        )}
-
-        {!loading && !error && projects.length === 0 && (
-          <div className="projects-empty">
-            <Code2 size={45} />
-            <h2>Projects coming soon</h2>
-            <p>
-              I'm preparing my project portfolio. Please check back soon.
-            </p>
-          </div>
-        )}
-
-        {!loading && !error && projects.length > 0 && (
+        {!loading && projects.length > 0 && (
           <div className="public-projects-grid">
             {projects.map((project) => {
               const technologies = Array.isArray(project.technologies)
