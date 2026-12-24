@@ -16,8 +16,12 @@ import educationRoutes from "./routes/educationRoutes.js";
 import certificationRoutes from "./routes/certificationRoutes.js";
 import profileRoutes from "./routes/profileRoutes.js";
 import contactMessageRoutes from "./routes/contactMessageRoutes.js";
+import visitorRoutes from "./routes/visitorRoutes.js";
 
 const app = express();
+
+// Behind Railway proxy: needed for real visitor IP + rate limiting
+app.set("trust proxy", 1);
 
 // Security
 app.use(helmet());
@@ -90,5 +94,8 @@ app.use("/api/profile", profileRoutes);
 
 // Contact message routes
 app.use("/api/messages", contactMessageRoutes);
+
+// Visitor tracking routes
+app.use("/api/visits", visitorRoutes);
 
 export default app;

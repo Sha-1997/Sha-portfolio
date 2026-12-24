@@ -8,6 +8,7 @@ import {
   GraduationCap,
   Award,
   MessageSquare,
+  Eye,
   UserRound,
   LogOut,
   ExternalLink,
@@ -37,6 +38,7 @@ const navigation = [
     title: "COMMUNICATION",
     items: [
       { name: "Messages", path: "/admin/messages", icon: MessageSquare },
+      { name: "Visitors", path: "/admin/visitors", icon: Eye },
       { name: "Profile", path: "/admin/profile", icon: UserRound },
     ],
   },

@@ -137,3 +137,19 @@ model ContactMessage {
   @@map("contact_messages")
 }
 
+
+model VisitorLog {
+  id        Int      @id @default(autoincrement())
+  ipAddress String   @db.VarChar(64)
+  path      String   @db.VarChar(255)
+  referrer  String?  @db.VarChar(500)
+  userAgent String?  @db.VarChar(500)
+  device    String?  @db.VarChar(50)
+  browser   String?  @db.VarChar(50)
+  country   String?  @db.VarChar(100)
+  city      String?  @db.VarChar(100)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("visitor_logs")
+}

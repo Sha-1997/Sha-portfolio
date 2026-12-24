@@ -19,6 +19,8 @@ import Education from "./pages/admin/Education";
 import Certifications from "./pages/admin/Certifications";
 import Profile from "./pages/admin/Profile";
 import Messages from "./pages/admin/Messages";
+import Visitors from "./pages/admin/Visitors";
+import VisitTracker from "./components/VisitTracker";
 
 import PublicLayout from "./layouts/PublicLayout";
 import Home from "./pages/public/Home";
@@ -33,6 +35,7 @@ function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <VisitTracker />
         <Routes>
           {/* Public portfolio website */}
           <Route element={<PublicLayout />}>
@@ -70,6 +73,7 @@ function App() {
               <Route path="certifications" element={<Certifications />} />
               <Route path="profile" element={<Profile />} />
               <Route path="messages" element={<Messages />} />
+              <Route path="visitors" element={<Visitors />} />
             </Route>
           </Route>
 

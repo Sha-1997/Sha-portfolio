@@ -58,3 +58,79 @@ export const sendContactNotification = async ({ name, email, subject, message })
     return false;
   }
 };
+
+// Sends an email notification via Resend when a NEW visitor (an IP not
+// seen in the last 24 hours) opens the portfolio. Same configuration as
+// the contact notification above. Fire-and-forget: failures are logged,
+// never thrown.
+export const sendVisitorNotification = async ({
+  ipAddress,
+  path,
+  referrer,
+  device,
+  browser,
+  country,
+  city,
+  visitedAt,
+}) => {
+  const apiKey = process.env.RESEND_API_KEY;
+
+  if (!apiKey) {
+    console.log("Visitor email notification skipped: RESEND_API_KEY not configured");
+    return false;
+  }
+
+  const timeDubai = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Dubai",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  }).format(visitedAt || new Date());
+
+  const location = [city, country].filter(Boolean).join(", ") || "Unknown";
+
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "Portfolio Visitors <onboarding@resend.dev>",
+        to: [process.env.CONTACT_NOTIFY_EMAIL || "moidheensha1997@gmail.com"],
+        subject: `New portfolio visitor from ${location}`,
+        text: [
+          "Someone just visited your portfolio website.",
+          "",
+          `Time: ${timeDubai} (Dubai time)`,
+          `IP address: ${ipAddress}`,
+          `Location: ${location} (approximate, from IP)`,
+          `Page visited: ${path}`,
+          `Device: ${device || "Unknown"} · Browser: ${browser || "Unknown"}`,
+          `Came from: ${referrer || "Direct visit"}`,
+          "",
+          "All visits are saved in your admin panel under Visitors.",
+          "You get this email only once per visitor IP every 24 hours.",
+        ].join("\n"),
+      }),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text().catch(() => "");
+      console.error(
+        `Visitor email notification failed: Resend API ${response.status} ${errorText}`.trim()
+      );
+      return false;
+    }
+
+    console.log("Visitor email notification sent");
+    return true;
+  } catch (error) {
+    console.error("Visitor email notification failed:", error.message);
+    return false;
+  }
+};

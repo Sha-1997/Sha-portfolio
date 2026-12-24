@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/write-og-image.mjs",
+    "build": "vite build && node scripts/write-og-image.mjs && node scripts/write-favicon.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
